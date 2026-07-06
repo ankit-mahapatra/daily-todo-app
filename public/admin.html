@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Admin Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="container">
+    <h1>🛠️ Admin Dashboard</h1>
+    <p id="welcomeMsg" style="text-align:center;margin-bottom:15px;"></p>
+
+    <h2>Users</h2>
+    <table id="usersTable">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2 style="margin-top:25px;">All Todos (All Users)</h2>
+    <table id="todosTable">
+      <thead><tr><th>Title</th><th>User</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <button id="logoutBtn" style="margin-top:20px;">Logout</button>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+
+    if (!token || !user || user.role !== 'admin') {
+      window.location.href = 'login.html';
+    }
+
+    document.getElementById('welcomeMsg').textContent = `Logged in as ${user.name} (admin)`;
+
+    function authHeaders() {
+      return { 'Authorization': `Bearer ${token}` };
+    }
+
+    async function loadUsers() {
+      const res = await fetch('/api/admin/users', { headers: authHeaders() });
+      const data = await res.json();
+      const tbody = document.querySelector('#usersTable tbody');
+      tbody.innerHTML = '';
+      data.data.forEach(u => {
+        tbody.innerHTML += `<tr><td>${u.name}</td><td>${u.email}</td><td>${u.role}</td></tr>`;
+      });
+    }
+
+    async function loadTodos() {
+      const res = await fetch('/api/admin/todos', { headers: authHeaders() });
+      const data = await res.json();
+      const tbody = document.querySelector('#todosTable tbody');
+      tbody.innerHTML = '';
+      data.data.forEach(t => {
+        tbody.innerHTML += `<tr>
+          <td>${t.title}</td>
+          <td>${t.user ? t.user.name : 'Unknown'}</td>
+          <td>${t.category}</td>
+          <td>${t.priority}</td>
+          <td>${t.completed ? '✅ Done' : '⏳ Pending'}</td>
+        </tr>`;
+      });
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = 'login.html';
+    });
+
+    loadUsers();
+    loadTodos();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background: #f4f6f8; padding: 30px 15px; }
+.container { max-width: 650px; margin: 0 auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+h1, h2 { text-align: center; margin-bottom: 20px; color: #2c3e50; }
+form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+input, select, button { padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+.row { display: flex; gap: 8px; }
+.row select, .row input { flex: 1; }
+button { background: #4a90e2; color: white; border: none; cursor: pointer; font-weight: bold; }
+button:hover { background: #357abd; }
+.filters { display: flex; gap: 8px; margin-bottom: 15px; }
+#resetBtn { background: #e67e22; white-space: nowrap; }
+#logoutBtn { background: #e74c3c; margin-top: 10px; }
+.todo-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-radius: 8px; margin-bottom: 8px; background: #f9fafb; border-left: 5px solid #4a90e2; }
+.todo-item.completed { opacity: 0.5; border-left-color: #2ecc71; text-decoration: line-through; }
+.priority-high { border-left-color: #e74c3c !important; }
+.priority-medium { border-left-color: #f39c12 !important; }
+.priority-low { border-left-color: #95a5a6 !important; }
+.todo-meta { font-size: 12px; color: #777; margin-top: 3px; }
+.todo-actions button { margin-left: 5px; padding: 6px 10px; font-size: 12px; }
+.done-btn { background: #2ecc71; } .done-btn:hover { background: #27ae60; }
+.del-btn { background: #e74c3c; } .del-btn:hover { background: #c0392b; }
+.error-msg { color: #e74c3c; text-align: center; margin-top: 10px; }
+.link { text-align: center; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { padding: 8px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+th { background: #f4f6f8; }

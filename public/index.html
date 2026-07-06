@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>My Daily Routine</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <div class="container">
+    <h1>🗓️ My Daily Routine</h1>
+    <p id="welcomeMsg" style="text-align:center;margin-bottom:15px;"></p>
+
+    <form id="todoForm">
+      <input type="text" id="title" placeholder="What do you need to do?" required>
+      <div class="row">
+        <select id="category">
+          <option value="general">General</option>
+          <option value="study">Study</option>
+          <option value="gym">Gym</option>
+          <option value="work">Work</option>
+          <option value="health">Health</option>
+          <option value="personal">Personal</option>
+        </select>
+        <select id="timeOfDay">
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="evening">Evening</option>
+          <option value="anytime">Anytime</option>
+        </select>
+        <select id="priority">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <div class="filters">
+      <select id="filterTime">
+        <option value="">All Times</option>
+        <option value="morning">Morning</option>
+        <option value="afternoon">Afternoon</option>
+        <option value="evening">Evening</option>
+      </select>
+      <select id="filterCategory">
+        <option value="">All Categories</option>
+        <option value="study">Study</option>
+        <option value="gym">Gym</option>
+        <option value="work">Work</option>
+        <option value="health">Health</option>
+        <option value="personal">Personal</option>
+      </select>
+      <button id="resetBtn">🔄 Reset Today</button>
+    </div>
+
+    <div id="todoList"></div>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
